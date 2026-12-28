@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的小岛</title>
+<style>
+*{box-sizing:border-box}body{color:#fff6e7;background:#060d19 url(art/night-sky.svg) center center/cover fixed;margin:0;font:16px/1.7 system-ui,sans-serif;--lime:#bcf445;--edge:1px solid #fff4da45}main{max-width:1550px;min-height:100svh;margin:auto;padding:0 4%;display:flex;flex-direction:column}h1,h2,header strong{font-family:Georgia,"Songti SC","STSong","Noto Serif SC",serif}header,footer,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:25px 0;color:#fcf4e4}header strong{font-size:24px}header strong:before{content:'';display:inline-block;width:.48em;height:.48em;border-radius:50%;background:var(--lime);margin-right:.55em}header small,.hint{font-size:14px;color:#c9d8d7}button,a{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:9px 12px;text-decoration:none}button:hover,a:hover{color:var(--lime)}button:focus-visible,a:focus-visible,#world:focus-visible{outline:2px solid var(--lime);outline-offset:3px}.cta{display:inline-block;border-radius:26px;background:var(--lime);color:#112010;font-weight:650;padding:11px 23px}.cta:hover{color:#111;background:#d6ff82}.row{flex:1;display:grid;grid-template-columns:32% 68%;gap:0}.copy{z-index:1;overflow-wrap:anywhere}#role{font-size:14px;letter-spacing:.2em;color:#def69b}h1{font-size:clamp(38px,5.3vw,86px);line-height:1.21;letter-spacing:-.035em;margin:20px 0}h1 span{display:block}.copy p{font-size:clamp(16px,1.3vw,21px);max-width:25em;margin:0 0 25px;color:#f6f0e6}
+#world{position:relative;outline:0;cursor:grab;user-select:none;touch-action:pan-y pinch-zoom;aspect-ratio:1.46}#world:active{cursor:grabbing}canvas{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}.tag{position:absolute;transform:translate(-50%,-50%);background:#05131edf;box-shadow:0 3px 14px #010a1580;white-space:nowrap;border:1px solid #9cdeca6e;border-radius:22px;padding:5px 12px;font-size:14px}.tag:before{content:'●';color:var(--lime);margin-right:6px}.controls{justify-content:center;font-size:14px;color:#d3e1e0}.controls button{font-size:19px;padding:5px 14px}footer{border-top:var(--edge);padding:16px 0 24px;flex-wrap:wrap}footer button{padding:10px 0;font-size:17px}footer b{color:var(--lime);font:italic 18px Georgia;margin-right:10px}
+dialog{background:linear-gradient(125deg,#132d33,#081522);color:inherit;border:var(--edge);border-radius:24px;width:min(92%,530px);padding:clamp(20px,3vw,40px);overflow-wrap:anywhere}dialog::backdrop{background:#020a13ad;backdrop-filter:blur(5px)}dialog[open]{animation:arrive .24s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(12px)}}dialog h2{font-size:30px;line-height:1.3;margin:15px 0}dialog p{line-height:1.95;margin:1em 0 2em}dialog small{color:#d3fc87}dialog .tools{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}dialog #close{font-size:25px;line-height:1}#more{display:block;text-decoration:underline;color:var(--lime);margin:10px 0;padding:0}[hidden]{display:none!important}
+@media(max-width:850px){header{padding:16px 0}header strong{font-size:20px}header small{font-size:12px}main{padding:0 5%}.row{display:block}.copy{text-align:center;margin-top:22px}h1{font-size:clamp(30px,7.5vw,48px);margin:11px 0}h1 span{display:inline}.copy p{font-size:15px;max-width:33em;margin:0 auto 16px}#world{width:min(100vw,640px);aspect-ratio:1.08;margin:0 auto;left:50%;transform:translateX(-50%)}.tag{font-size:12px;padding:4px 8px}.tag:before{margin-right:3px}.controls{padding-bottom:12px}.controls span{font-size:12px}footer{display:grid;grid-template-columns:1fr 1fr;gap:2px}footer button{font-size:15px}.cta{padding:9px 18px}}@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+</style>
+<main>
+<header><strong id="name"></strong><small>拖动环绕 · 轻点进岛</small></header>
+<section class="row">
+<div class="copy"><div id="role"></div><h1></h1><p id="intro"></p><button class="cta" id="enter"></button></div>
+<div><div id="world" tabindex="0" aria-label="群岛全景，用左右方向键旋转，Tab 选择岛屿"><canvas></canvas></div>
+<div class="controls"><button id="left" aria-label="向左转">←</button><span class="hint">360° &nbsp; 左右拖动，点岛看故事</span><button id="right" aria-label="向右转">→</button></div></div>
+</section>
+<footer></footer>
+</main>
+<dialog aria-labelledby="topic"><div class="tools"><small></small><button id="close" aria-label="关闭">×</button></div>
+<h2 id="topic"></h2><p></p><a id="more" target="_blank" rel="noopener noreferrer" hidden></a>
+<div class="tools"><button id="back"></button><button id="next" class="cta"></button></div></dialog>
+<script src="profile.js"></script>
+<script>
+const $=s=>document.querySelector(s),put=(s,t)=>$(s).textContent=t;
+const data=window.PORTFOLIO,items=data.islands.slice(0,4),world=$('#world'),cv=$('canvas'),ctx=cv.getContext('2d'),modal=$('dialog');
+document.title=data.name+' · '+data.role;for(const k of ['name','role','intro'])put('#'+k,data[k]);
+data.title.forEach(t=>{const span=document.createElement('span');span.textContent=t;$('h1').append(span)});
+const first=items.findIndex(Boolean);put('#enter',items[first].action);$('#enter').onclick=()=>visit(first);
+let which=0,step=0;
+function visit(i){which=i;step=0;story();modal.showModal()}
+function story(){
+ const item=items[which], [title,body]=item.moments[step], last=step===item.moments.length-1;
+ put('dialog small',item.name+'  ·  '+(step+1)+' / '+item.moments.length);put('#topic',title);put('dialog p',body);
+ put('#back',step?'上一页':'返回群岛');put('#next',last?'回到群岛':'下一页 →');
+ const more=$('#more');more.hidden=true;more.removeAttribute('href');
+ if(item.url&&/^https:\/\//i.test(item.url)){more.href=item.url;more.textContent=(item.link||'打开作品')+' ↗';more.hidden=false}
+}
+$('#close').onclick=()=>modal.close();$('#back').onclick=()=>step?(step--,story()):modal.close();
+$('#next').onclick=()=>step+1<items[which].moments.length?(step++,story()):modal.close();
+const tags=items.map((it,i)=>{
+ if(!it)return null;
+ const label=document.createElement('button');label.className='tag';label.textContent=it.name;
+ label.onclick=()=>visit(i);world.append(label);
+ const b=document.createElement('button'),num=document.createElement('b');num.textContent='0'+(i+1);b.append(num,it.name);b.onclick=()=>visit(i);$('footer').append(b);return label;
+});
+let angle=0,points=[],drag=null,queued=false;
+const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
+const sheets=Array.from({length:6},(_,i)=>{const im=new Image();im.onload=schedule;im.src='art/0-'+i+'.webp';return im});
+function draw(){
+ queued=false;
+ const w=world.clientWidth,h=world.clientHeight,dpr=Math.min(2,devicePixelRatio);
+ if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const theta=angle*Math.PI/180,frame=((Math.round(angle/10)%36)+36)%36,sheet=sheets[Math.floor(frame/6)],n=sheet.naturalWidth/4;
+ const narrow=w/h<1.3,active=tags.filter(Boolean).length;
+ points=tags.map((t,i)=>t?i:null).filter(i=>i!==null).map((i,k)=>{
+ const phi=2*Math.PI*k/active,a=active===1?0:-Math.sin(phi),b=active===1?0:Math.cos(phi);
+ const z=a*Math.sin(theta)+b*Math.cos(theta), x=a*Math.cos(theta)-b*Math.sin(theta);
+ const size=active===1?Math.min(w*.77,h*.8):Math.min(w*.35,h*.47)*(1+.17*z)*(i===0?1.06:1);
+ return {i,z,x:w*(.5+.314*x),y:h*(.435+z*(narrow?.266:.224)),size}
+ });
+ ctx.save();ctx.shadowBlur=9;ctx.lineWidth=1.4;
+ if(active>1)points.forEach((p,i)=>{const q=points[(i+1)%active];ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(w*.5+((p.x+q.x)/2-w*.5)*1.56,h*.435+((p.y+q.y)/2-h*.435)*1.56,q.x,q.y);ctx.shadowColor=ctx.strokeStyle=i===0||i===3?'#ffd698':'#87f5ff';ctx.stroke()});ctx.restore();
+ points.sort((a,b)=>a.z-b.z);
+ points.forEach(({x,y,size,i,z},j)=>{
+ if(n)ctx.drawImage(sheet,i*n,frame%6*n,n,n,x-size/2,y-size/2,size,size);
+ const tag=tags[i];if(!tag)return;
+ const half=tag.offsetWidth/2+3;
+ tag.style.left=Math.min(w-half,Math.max(half,x))+'px';
+ tag.style.top=Math.max(20,Math.min(h-20,y+(z<-.45?-.39:.36)*size))+'px';tag.style.zIndex=j+1
+ });
+}
+function rotate(delta){angle+=delta;schedule()}
+$('#left').onclick=()=>rotate(20);$('#right').onclick=()=>rotate(-20);
+world.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rotate(e.key==='ArrowLeft'?10:-10)}};
+let tapped=null;
+world.onpointerdown=e=>{tapped=null;if(e.button!==0||!e.isPrimary)return;drag={x:e.clientX,y:e.clientY,start:angle,id:e.pointerId,tag:e.target.closest('button'),moved:false};world.setPointerCapture(e.pointerId)};
+world.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;angle=drag.start-dx/world.clientWidth*360;schedule()};
+world.onpointercancel=world.onlostpointercapture=()=>drag=null;
+world.onpointerup=e=>{
+ if(!drag||e.pointerId!==drag.id)return;const old=drag;drag=null;
+ if(old.moved||Math.hypot(e.clientX-old.x,e.clientY-old.y)>6)return;
+ tapped=old;
+};
+world.addEventListener('click',e=>{
+ if(!e.detail)return; e.stopImmediatePropagation();const old=tapped;tapped=null;if(!old)return;
+ const r=world.getBoundingClientRect();const hit=points.slice().reverse().find(p=>items[p.i]&&Math.hypot(e.clientX-r.left-p.x,e.clientY-r.top-p.y)<p.size*.43);
+ const idx=old.tag?tags.indexOf(old.tag):hit?.i;if(idx>=0)visit(idx)
+},true);
+new ResizeObserver(schedule).observe(world);schedule();
+</script>
+</html>
