@@ -1,80 +1,70 @@
-# 把你的简历，变成一座能逛的 3D 小岛
+# 把你的内容，变成一座能逛的 3D 小岛
 
-[![Mia 的网站操作录屏，拖动四岛全景、在增长港口点亮合作地图、飞往 AI 实验室投卡，再抵达灵感花园](assets/islands.gif)](https://www.miazheng-growth.fun/zh.html)
+[![Mia 本人的群岛操作录屏；它是案例，不是所有项目固定采用的画面](assets/islands.gif)](https://www.miazheng-growth.fun/zh.html)
 
-[下载轻量包 ZIP](https://raw.githubusercontent.com/miazheng-max/build-your-own-3d-islands/main/Mia-Islands.zip) · [亲手玩一下 Mia 的小岛](https://www.miazheng-growth.fun/zh.html) · [English demo](https://www.miazheng-growth.fun/) · [看第一版能做出什么](assets/starter.jpg)
+[开始制作](START.md) · [设计与验收方法](DESIGN.md) · [下载指南与可选示例 ZIP](https://raw.githubusercontent.com/miazheng-max/build-your-own-3d-islands/main/Mia-Islands.zip) · [玩 Mia 的小岛](https://www.miazheng-growth.fun/zh.html) · [English demo](https://www.miazheng-growth.fun/)
 
-我是 Mia。我把 7 年 SaaS 增长经历、AI 工作流、开源作品和博客，放进了四座小岛。现在，**你也可以用自己的简历，做一个同样有星空、暖灯和发光航线的个人主页。**
+我是 Mia。我把自己的 SaaS 增长经历、AI 工作流、开源作品和博客，放进了四座小岛。这份指南把制作方法分享给你：**用你的简历、店铺、品牌、产品或作品，做属于这个内容的互动世界。**
 
-上面是我的网站操作录屏，已剪辑加速。Agent 帮你做的轻量版可以左右拖动看一整圈，点岛读自己的故事、翻页、打开作品。放信、投卡这类人物动作需要另外制作。
+**默认根据新对象重新设计配色、布局、角色、岛屿造型与物件。** 上面的星空、亮绿按钮和人物属于 Mia 的案例。新的店铺不必住进她的港口，新的作品也不必长成同一座玻璃温室。最近做过的其他客户风格，同样不是通用答案。
 
 ## 怎么开始？
 
-把下面这句话发给你的 Agent，再附上简历。没有简历也可以，等它问你时，简单说说你做过什么。
+把下面这句话发给能读写项目文件的 Agent，附上你愿意展示的简介、简历、作品、品牌资料或店铺链接即可：
 
 ```text
-Read https://raw.githubusercontent.com/miazheng-max/build-your-own-3d-islands/main/START.md and turn my resume into an interactive island portfolio.
+Read https://raw.githubusercontent.com/miazheng-max/build-your-own-3d-islands/main/START.md and build an interactive island website for the material I provide. Design the palette, layout, character and actual island scenes around this new subject; deliver a working local preview and editable source.
 ```
 
-Agent 会帮你取岛名、写故事、生成网页。打开它给你的预览，左右拖动就能环绕群岛，点一座岛就能读你的故事。默认只在本地预览。
-
-**小提醒**　发简历前先删去电话、住址、证件号和保密内容。你也可以只发想公开的几段经历。
-
-## 哪些 Agent 可以用？
-
-**电脑上已经装了 WorkBuddy、Codex 或 Claude Code？选你手头那个就好。** 它需要能打开链接、下载模板，并在工作文件夹里创建网页。遇到权限提示时，确认是这次任务的文件夹和模板。
-
-| 你用的 Agent | 从哪里开始 |
-|---|---|
-| [WorkBuddy](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Permission-Modes) | 桌面端新建任务，粘贴上面那句话。需要选工作空间时，选一个空文件夹即可。 |
-| [Codex](https://learn.chatgpt.com/docs/environments/modes) | 在电脑上打开一个本地项目，发指令。下载模板时可能需要[允许网络访问](https://learn.chatgpt.com/docs/permissions)。 |
-| [Claude Code](https://code.claude.com/docs/en/tools-reference)、[Cursor Agent](https://cursor.com/docs/agent/tools)、[Antigravity](https://antigravity.google/docs/getting-started/) | 打开一个空文件夹，在能修改文件的 Agent 模式里发送。 |
-| [OpenClaw](https://docs.openclaw.ai/tools)、[Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-hermes-agent-skill-authoring) | 需要有联网下载和文件读写工具。如果运行在云端，让它把做好的网页打包发给你。 |
-
-这些建议依据各平台的官方功能说明。轻量版网页已在浏览器中测试，尚未逐个平台跑完整个生成流程。
-
-<details>
-<summary>Agent 打不开链接，怎么办？</summary>
-
-下载 [Mia-Islands.zip](https://raw.githubusercontent.com/miazheng-max/build-your-own-3d-islands/main/Mia-Islands.zip)，把文件直接发给 Agent，附上这句话。如果它不支持 ZIP 附件，先解压，再让它打开里面有 START.md 的文件夹。
+中文也可以直接这样说：
 
 ```text
-Read START.md in the Mia Islands kit and turn my resume into an interactive island portfolio.
+阅读 https://raw.githubusercontent.com/miazheng-max/build-your-own-3d-islands/main/START.md ，根据我提供的资料做一个能逛的小岛网站。先理解内容，再决定配色、布局、人物、每座岛的造型和交互，不要只替换示例文案。请交付可预览的网页和可编辑源码。
 ```
 
-[查看给 Agent 的完整说明](START.md)
+你可以接着补一句「这是我的店铺链接」「这是我的作品集」或「这是我的简历」。已有明确品牌规范、人物参考或想保留的布局，也一起告诉它。只想先看概念图时直接说明；概念图和可操作网页是两种交付。
 
-</details>
+Agent 应先看真实材料，解释设计判断，再把代表产品/作品做进场景。你能拖动探索、进入近景、点具体物件并看到相应变化。第一版可以简洁，但不应该只是原画面配上你的名字。
 
-<details>
-<summary>只有生图工具，也能做吗？</summary>
+## 不同资料，应该长出不同的场景
 
-[ChatGPT 生图](https://help.openai.com/en/articles/11084440-images-in-chatgpt)、[Gemini 生图](https://support.google.com/gemini/answer/14286560?hl=zh-CN) 和 [Midjourney](https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference) 可以画角色和小岛效果图。要让网页能拖动、能点开故事，需要上面那类能改文件的 Agent。模板已经自带岛屿画面，做第一版可以跳过生图。
+例如，文创的调色盘可以成为岛的轮廓，收藏柜里能看到立体小物；摄影师可以让访客比较原片与成片；烘焙店可以围绕代表面包、烤炉和礼盒安排内容。这些只是方法例子，实际颜色、建筑和布局要从你提供的材料推导。
 
-</details>
+每座岛应说得清：**什么真实内容 → 为什么是这个形状 → 里面有什么 → 访客能做什么 → 画面怎样变化 → 去哪里看真实作品。**
 
-## 做出来会像 Mia 的小岛吗？
+制作前的简短设计表与完成后的检查方法，见 [DESIGN.md](DESIGN.md)。
 
-![虚构摄影师林屿的轻量版，保留四岛夜景和航线，换成了摄影经历](assets/starter.jpg)
+## 需要什么工具？
 
-这是包里可以直接打开的摄影师示例。先试试「雨天码头」，翻到第二页就知道，摄影师为什么会挑一张留着大片空墙的照片。
+使用能读取资料、创建与修改文件的 Agent，例如你已在使用的 Codex、Claude Code 或其他本地开发 Agent。能运行浏览器更方便验收。具体功能与权限以你当前使用的产品为准。
 
-- **画面沿用原站。** 四座岛来自我的网站模型预先渲染的 36 个方向，拖动时会切换角度。画面里的建筑和小人物固定，不能单独操控。
-- **故事由你决定。** Agent 可以改名字、职业、岛名、经历、故事页和作品链接。没有公开作品链接也能先在电脑上看。
-- **想换成自己的角色或建筑？** 可以先用生图工具画一张[这样的风格参考](assets/home.jpg)。换掉一整圈里的建筑，需要重做多个角度的素材，或进一步开发实时 3D 场景。一张新封面只能改变封面。
+- 定制实时 3D 可以需要三维库和构建工具。优先复用项目已有工具，不保证每个定制网站都零依赖。
+- 单张生图能帮助决定视觉方向，但不会自动变成可旋转、可操作的网页，也不能代替真实产品图。
+- 资料打不开时，让 Agent 说明读到了什么；关键资料缺失再补充，不要让它编造品牌事实。
+- 默认交付本地预览。发布网站、上传客户素材或付费生成，按你的具体授权执行。
 
-<details>
-<summary>我只有生图工具，想先看看自己的效果</summary>
+## 下载包里有什么？
 
-把下面这句话和一段简短的职业介绍发给生图工具。支持参考图时，可以附上上面的风格参考。无需上传整份简历。
+[Mia-Islands.zip](https://raw.githubusercontent.com/miazheng-max/build-your-own-3d-islands/main/Mia-Islands.zip) 包含最新的 START.md、AGENTS.md、DESIGN.md，以及可选的 starter 示例。下载后让 Agent 阅读 START.md，仍按当前对象定制，不必先套旧画面。
 
-> 根据我提供的职业介绍，画一张横向的微缩浮岛个人主页概念图。深蓝星空里，一座主岛在前，三座小岛在后，青色和金色发光航线把它们连起来。为我的职业选择有代表性的建筑和道具，加入暖黄窗光、精细的植物、岩石和木质细节。画面左侧留出标题空间，不生成文字、标志或水印。
+**starter 是「沿用场景的文案演示」，不是新的定制建模引擎。** 它展示多角度预渲染、拖动与故事翻页的基础体验，不包含完整的 Mia 原站开发工程。
 
-</details>
+![可选的旧场景摄影师文案演示：固定的夜景、建筑与人物，仅介绍文案不同；不是默认定制交付](assets/starter.jpg)
+
+只有你明确说「保留这套画面，先换我的文字」时，Agent 才应复制 starter，仅改 profile.js。它不需要构建依赖，文件放在一起后可以双击 index.html；画面里的建筑和人物不会跟随文字自动改变。要求新配色、新布局、新角色或新建筑时，应实现对应的定制场景，或明确说明当前做不到的部分。
+
+## 怎么判断做对了？
+
+1. **遮掉文字，仍能认出为你做的吗？** 代表物件、地形、色彩和角色应能解释你的内容。
+2. **岛里真的有东西可看、可操作吗？** 不能只有新名字和通用空房子，点物件后应有可见变化。
+3. **手机上看得清、退得出吗？** 检查物件与文字、滚动和按钮，关闭故事后再次拖动也要可用。
+4. **交付的是哪一种？** 实时三维、多角度预渲染、沿用场景的文案演示、静态概念图要分别说明；可编辑源码和未测试项也应交代。
+
+发资料前请去掉私人电话、详细住址、证件号和保密内容。公开店铺链接可以用于这次阅读，不自动代表可以把整套客户资料上传到公共仓库。
 
 ---
 
-## 幕后 · 我是怎样把简历变成小岛的？
+## 幕后 · Mia 原站的制作记录（案例，不是通用视觉规范）
 
 [搭建时间线](docs/timeline.md) · [四岛分镜与实现](docs/build.md) · [Agent 工作说明](AGENTS.md) · [摄影师分镜练习](examples/darkroom.md)
 
